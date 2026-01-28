@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>📱 营销英语每日钻</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --wechat-green: #07C160;
+            --wechat-green-light: #7ED321;
+            --wechat-green-dark: #06AD56;
+            --wechat-bg: #F6F6F6;
+            --wechat-white: #FFFFFF;
+            --wechat-gray: #EDEDED;
+            --wechat-dark: #1A1A1A;
+            --wechat-text: #333333;
+            --wechat-text-light: #888888;
+            --border-radius: 16px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--wechat-bg);
+            color: var(--wechat-text);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部样式 - 微信风格 */
+        header {
+            text-align: center;
+            padding: 25px 20px;
+            background: var(--wechat-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--wechat-gray);
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--wechat-green), var(--wechat-green-light));
+        }
+        
+        h1 {
+            color: var(--wechat-dark);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .date {
+            color: var(--wechat-text-light);
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: linear-gradient(135deg, #F0FFF0, #E8F5E9);
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border: 1px solid rgba(7, 193, 96, 0.1);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--wechat-green-dark);
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--wechat-text-light);
+        }
+        
+        /* 主题分类标签 */
+        .category-tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding: 0 5px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .category-tabs::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .category-tab {
+            padding: 10px 20px;
+            background: var(--wechat-white);
+            border: 2px solid var(--wechat-gray);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--wechat-text);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .category-tab:hover {
+            border-color: var(--wechat-green-light);
+            color: var(--wechat-green-dark);
+        }
+        
+        .category-tab.active {
+            background: var(--wechat-green);
+            color: white;
+            border-color: var(--wechat-green);
+            font-weight: 600;
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .card {
+            background: var(--wechat-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--wechat-gray);
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--wechat-dark);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--wechat-gray);
+        }
+        
+        .card-title i {
+            color: var(--wechat-green);
+        }
+        
+        /* 词汇卡片 */
+        .vocab-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .vocab-item {
+            background: var(--wechat-white);
+            border-radius: 12px;
+            padding: 16px;
+            border-left: 4px solid var(--wechat-green);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--wechat-gray);
+        }
+        
+        .vocab-item:hover {
+            background: #F9FFF9;
+            border-color: var(--wechat-green-light);
+            transform: translateX(3px);
+        }
+        
+        .vocab-term {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--wechat-dark);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .pronunciation-btn {
+            background: var(--wechat-green);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .pronunciation-btn:hover {
+            background: var(--wechat-green-dark);
+            transform: scale(1.1);
+        }
+        
+        .vocab-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+        
+        .vocab-category {
+            background: #E8F5E9;
+            color: var(--wechat-green-dark);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .vocab-difficulty {
+            color: var(--wechat-text-light);
+            font-size: 0.8rem;
+        }
+        
+        .vocab-meaning {
+            color: var(--wechat-text);
+            line-height: 1.5;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .vocab-example {
+            background: #F9F9F9;
+            padding: 12px;
+            border-radius: 8px;
+            font-style: italic;
+            color: var(--wechat-text);
+            border-left: 3px solid var(--wechat-green-light);
+            font-size: 0.9rem;
+        }
+        
+        /* 场景句型 */
+        .scenario-card {
+            background: linear-gradient(135deg, var(--wechat-green), var(--wechat-green-light));
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+        }
+        
+        .scenario-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .scenario-english {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .scenario-chinese {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            padding-left: 10px;
+            border-left: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* 复习区域 */
+        .review-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #F0FFF0;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            border: 1px solid #E1F5E1;
+        }
+        
+        .review-term {
+            font-weight: bold;
+            color: var(--wechat-green-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .review-count {
+            background: var(--wechat-green);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+        
+        /* 控制按钮 - 微信风格 */
+        .controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--wechat-white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            border-top: 1px solid var(--wechat-gray);
+        }
+        
+        .btn {
+            padding: 14px 25px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: var(--wechat-green);
+            color: white;
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .btn-primary:hover {
+            background: var(--wechat-green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(7, 193, 96, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--wechat-gray);
+            color: var(--wechat-text);
+        }
+        
+        .btn-secondary:hover {
+            background: #E0E0E0;
+        }
+        
+        /* 进度指示器 */
+        .progress-bar {
+            height: 6px;
+            background: var(--wechat-gray);
+            border-radius: 3px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--wechat-green-light), var(--wechat-green));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        
+        /* 标签 */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .badge-new {
+            background: var(--wechat-green);
+            color: white;
+        }
+        
+        .badge-review {
+            background: var(--wechat-green-light);
+            color: white;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .card {
+                padding: 16px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .category-tab {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* 发音动画 */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .pronouncing {
+            animation: pulse 0.5s infinite;
+            background: var(--wechat-green-dark) !important;
+        }
+        
+        /* 隐藏/显示切换 */
+        .hidden {
+            display: none;
+        }
+        
+        /* 分类筛选提示 */
+        .category-hint {
+            text-align: center;
+            padding: 10px;
+            color: var(--wechat-green-dark);
+            font-size: 0.9rem;
+            background: #F0FFF0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #E1F5E1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-comments"></i> 营销英语每日钻</h1>
+            <div class="date" id="currentDate">加载中...</div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalWords">0</div>
+                    <div class="stat-label">已学词汇</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="streakDays">0</div>
+                    <div class="stat-label">连续天数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="todayProgress">0%</div>
+                    <div class="stat-label">今日进度</div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- 主题分类标签 -->
+        <div class="category-tabs" id="categoryTabs">
+            <button class="category-tab active" data-category="all">全部词汇</button>
+            <!-- 分类将通过JavaScript动态生成 -->
+        </div>
+        
+        <div class="category-hint" id="categoryHint">
+            当前显示：全部词汇 | 点击上方标签切换分类
+        </div>
+        
+        <div class="main-content">
+            <!-- 今日词汇区域 -->
+            <section class="card fade-in">
+                <div class="card-title">
+                    <i class="fas fa-book-open"></i>
+                    <h2 id="vocabTitle">今日核心词汇</h2>
+                    <span class="badge badge-new" id="vocabCount">10个新词</span>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="vocabProgress" style="width: 0%"></div>
+                </div>
+                
+                <div class="vocab-list" id="vocabList">
+                    <!-- 词汇将通过JavaScript动态加载 -->
+                    <div class="vocab-item">
+                        <div class="vocab-term">加载中...</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 复习词汇区域 -->
+            <section class="card fade-in" style="animation-delay: 0.1s">
+                <div class="card-title">
+                    <i class="fas fa-redo"></i>
+                    <h2>复习词汇</h2>
+                    <span class="badge badge-review" id="reviewCount">5个待复习</span>
+                </div>
+                
+                <div id="reviewList">
+                    <!-- 复习词汇将通过JavaScript动态加载 -->
+                    <div class="review-item">
+                        <div class="review-term">加载复习词汇...</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 场景句型区域 -->
+            <section class="scenario-card fade-in" style="animation-delay: 0.2s">
+                <div class="scenario-title">
+                    <i class="fas fa-briefcase"></i>
+                    <h2>今日职场场景</h2>
+                </div>
+                
+                <div class="scenario-english" id="scenarioEnglish">
+                    Loading scenario...
+                </div>
+                
+                <div class="scenario-chinese" id="scenarioChinese">
+                    加载场景句中译...
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- 底部控制按钮 -->
+    <div class="controls">
+        <button class="btn btn-primary" id="markCompleteBtn">
+            <i class="fas fa-check-circle"></i> 完成今日学习
+        </button>
+        <button class="btn btn-secondary" id="refreshBtn">
+            <i class="fas fa-sync-alt"></i> 刷新
+        </button>
+    </div>
+
+    <script>
+        // ========== 1. 营销英语数据库（按主题分类） ==========
+        const marketingVocab = [
+            // 品牌策略类
+            {
+                term: "Brand Positioning",
+                meaning: "品牌定位：品牌在目标消费者心智中的独特位置",
+                example: "Our brand positioning as a premium sustainable lifestyle choice sets us apart.",
+                category: "branding",
+                difficulty: "medium"
+            },
+            {
+                term: "Brand Equity",
+                meaning: "品牌资产：品牌价值，包括认知度、忠诚度等",
+                example: "Strong brand equity allows us to command premium pricing.",
+                category: "branding",
+                difficulty: "medium"
+            },
+            {
+                term: "USP (Unique Selling Proposition)",
+                meaning: "独特卖点：产品区别于竞争对手的核心优势",
+                example: "Our USP is the 24/7 personalized customer support.",
+                category: "branding",
+                difficulty: "easy"
+            },
+            {
+                term: "Brand Voice",
+                meaning: "品牌声音：品牌在沟通中表现出的个性与语调",
+                example: "Our brand voice should be friendly, professional, and slightly humorous.",
+                category: "branding",
+                difficulty: "easy"
+            },
+            {
+                term: "Rebranding",
+                meaning: "品牌重塑：更新品牌形象以应对市场变化",
+                example: "The company is considering rebranding to appeal to younger consumers.",
+                category: "branding",
+                difficulty: "hard"
+            },
+            
+            // 数据分析类
+            {
+                term: "Conversion Rate",
+                meaning: "转化率：完成目标动作（如购买、注册）的用户百分比",
+                example: "The A/B test improved our landing page conversion rate by 15%.",
+                category: "analytics",
+                difficulty: "medium"
+            },
+            {
+                term: "ROI (Return on Investment)",
+                meaning: "投资回报率：衡量投入与回报的效益比率",
+                example: "The influencer campaign delivered an impressive 300% ROI.",
+                category: "analytics",
+                difficulty: "medium"
+            },
+            {
+                term: "KPI (Key Performance Indicator)",
+                meaning: "关键绩效指标：衡量营销活动成功与否的核心指标",
+                example: "Our main KPIs for this campaign are click-through rate and cost per lead.",
+                category: "analytics",
+                difficulty: "medium"
+            },
+            {
+                term: "Analytics Dashboard",
+                meaning: "分析仪表板：可视化展示关键数据的界面",
+                example: "Check the analytics dashboard for real-time campaign performance.",
+                category: "analytics",
+                difficulty: "easy"
+            },
+            {
+                term: "Data-driven Decision Making",
+                meaning: "数据驱动决策：基于数据分析做出商业决策",
+                example: "We adopt data-driven decision making to optimize our marketing spend.",
+                category: "analytics",
+                difficulty: "hard"
+            },
+            
+            // 数字营销类
+            {
+                term: "SEO (Search Engine Optimization)",
+                meaning: "搜索引擎优化：提高网站在搜索结果中排名的技术",
+                example: "Our SEO strategy focuses on long-tail keywords and quality backlinks.",
+                category: "digital",
+                difficulty: "medium"
+            },
+            {
+                term: "CTR (Click-Through Rate)",
+                meaning: "点击率：广告被点击的次数除以展示次数",
+                example: "The new ad creative achieved a CTR of 2.5%, well above industry average.",
+                category: "digital",
+                difficulty: "medium"
+            },
+            {
+                term: "Programmatic Advertising",
+                meaning: "程序化广告：使用算法自动购买和投放广告",
+                example: "We use programmatic advertising to reach our target audience efficiently.",
+                category: "digital",
+                difficulty: "hard"
+            },
+            {
+                term: "Influencer Marketing",
+                meaning: "网红营销：与有影响力的人合作推广产品",
+                example: "Our influencer marketing campaign generated 50,000 engagements.",
+                category: "digital",
+                difficulty: "easy"
+            },
+            
+            // 内容营销类
+            {
+                term: "Content Calendar",
+                meaning: "内容日历：规划未来内容发布的时间表",
+                example: "Let's sync on the Q3 content calendar next Monday.",
+                category: "content",
+                difficulty: "easy"
+            },
+            {
+                term: "Storytelling",
+                meaning: "故事叙述：通过讲故事的方式传达品牌信息",
+                example: "Effective storytelling can create emotional connections with customers.",
+                category: "content",
+                difficulty: "medium"
+            },
+            {
+                term: "Viral Content",
+                meaning: "病毒式传播内容：在社交媒体上被大量分享的内容",
+                example: "The video went viral, generating millions of views in 24 hours.",
+                category: "content",
+                difficulty: "easy"
+            },
+            {
+                term: "Call-to-Action (CTA)",
+                meaning: "行动号召：引导用户采取特定行动的按钮或文案",
+                example: "The 'Shop Now' CTA button should be more prominent above the fold.",
+                category: "content",
+                difficulty: "easy"
+            },
+            
+            // 市场策略类
+            {
+                term: "Target Audience",
+                meaning: "目标受众：营销活动希望触达的特定人群",
+                example: "We need to refine our target audience to millennials in tier-1 cities.",
+                category: "strategy",
+                difficulty: "medium"
+            },
+            {
+                term: "Market Segmentation",
+                meaning: "市场细分：将市场划分为不同的消费者群体",
+                example: "Our market segmentation includes demographics, psychographics, and behavior.",
+                category: "strategy",
+                difficulty: "hard"
+            },
+            {
+                term: "Pain Point",
+                meaning: "痛点：目标客户尚未被满足的强烈需求或问题",
+                example: "Our ad should directly address the customer's pain point of time management.",
+                category: "strategy",
+                difficulty: "medium"
+            },
+            {
+                term: "Competitive Analysis",
+                meaning: "竞争分析：评估竞争对手的优势和劣势",
+                example: "The competitive analysis revealed gaps in the market we can exploit.",
+                category: "strategy",
+                difficulty: "hard"
+            }
+        ];
+
+        // 主题分类配置
+        const categories = {
+            "all": { name: "全部词汇", icon: "fas fa-layer-group" },
+            "branding": { name: "品牌策略", icon: "fas fa-crown" },
+            "analytics": { name: "数据分析", icon: "fas fa-chart-line" },
+            "digital": { name: "数字营销", icon: "fas fa-hashtag" },
+            "content": { name: "内容营销", icon: "fas fa-pen-nib" },
+            "strategy": { name: "市场策略", icon: "fas fa-chess-board" }
+        };
+
+        const scenarioPhrases = [
+            {
+                scenario: "向客户提案",
+                english: "Based on our market analysis, we recommend a multi-channel approach focusing on social media and targeted content marketing.",
+                chinese: "根据市场分析，我们建议采用多渠道策略，重点聚焦社交媒体和定向内容营销。"
+            },
+            {
+                scenario: "汇报活动效果",
+                english: "The campaign exceeded expectations, achieving 120% of our lead generation target with a 25% lower CPA than projected.",
+                chinese: "本次活动超出预期，以比预期低25%的单次获取成本达成了线索收集目标的120%。"
+            },
+            {
+                scenario: "协调内部资源",
+                english: "To meet the launch deadline, we'll need cross-functional alignment between creative, media, and analytics teams by Wednesday.",
+                chinese: "为赶上上线截止日期，我们需要创意、媒介和分析团队在周三前完成跨职能协同。"
+            }
+        ];
+
+        // ========== 2. 状态管理 ==========
+        let userProgress = {
+            learnedWords: [],
+            lastStudyDate: null,
+            streak: 0,
+            todayCompleted: false,
+            reviewWords: [],
+            selectedCategory: "all"
+        };
+
+        // ========== 3. 初始化函数 ==========
+        function initApp() {
+            // 加载用户进度
+            loadProgress();
+            
+            // 更新日期
+            updateDate();
+            
+            // 初始化分类标签
+            initCategoryTabs();
+            
+            // 生成今日学习内容
+            generateDailyContent();
+            
+            // 更新统计数据
+            updateStats();
+            
+            // 绑定按钮事件
+            document.getElementById('markCompleteBtn').addEventListener('click', markAsComplete);
+            document.getElementById('refreshBtn').addEventListener('click', refreshContent);
+            
+            // 初始化词汇卡片点击事件
+            setTimeout(initVocabCards, 500);
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('marketingEnglishProgress');
+            if (saved) {
+                userProgress = JSON.parse(saved);
+                
+                // 检查是否是连续学习
+                const today = new Date().toDateString();
+                const lastDate = userProgress.lastStudyDate ? new Date(userProgress.lastStudyDate).toDateString() : null;
+                
+                if (lastDate === today) {
+                    userProgress.todayCompleted = true;
+                } else if (lastDate && (new Date() - new Date(lastDate)) / (1000*60*60*24) === 1) {
+                    // 昨天学习过，增加连续天数
+                    userProgress.streak++;
+                } else if (lastDate && (new Date() - new Date(lastDate)) / (1000*60*60*24) > 1) {
+                    // 中断超过一天，重置连续天数
+                    userProgress.streak = 0;
+                }
+            }
+        }
+
+        function saveProgress() {
+            localStorage.setItem('marketingEnglishProgress', JSON.stringify(userProgress));
+        }
+
+        function updateDate() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('zh-CN', options);
+        }
+
+        function initCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            
+            // 清空现有标签
+            container.innerHTML = '';
+            
+            // 为每个分类创建标签
+            Object.entries(categories).forEach(([id, category]) => {
+                const tab = document.createElement('button');
+                tab.className = `category-tab ${userProgress.selectedCategory === id ? 'active' : ''}`;
+                tab.dataset.category = id;
+                tab.innerHTML = `<i class="${category.icon}"></i> ${category.name}`;
+                
+                tab.addEventListener('click', () => {
+                    // 更新选中的分类
+                    userProgress.selectedCategory = id;
+                    saveProgress();
+                    
+                    // 更新UI
+                    document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // 更新提示
+                    document.getElementById('categoryHint').textContent = 
+                        `当前显示：${category.name} | 共${getVocabByCategory(id).length}个词汇`;
+                    
+                    // 重新生成内容
+                    generateDailyContent();
+                });
+                
+                container.appendChild(tab);
+            });
+        }
+
+        // ========== 4. 内容生成函数 ==========
+        function generateDailyContent() {
+            // 1. 生成今日词汇（基于分类）
+            const todaysWords = getTodaysWords(10);
+            renderVocabList(todaysWords);
+            
+            // 2. 生成复习词汇（5个）
+            const reviewWords = getReviewWords(5);
+            renderReviewList(reviewWords);
+            
+            // 3. 生成今日场景
+            const todaysScenario = getTodaysScenario();
+            renderScenario(todaysScenario);
+            
+            // 4. 更新进度条
+            updateProgressBar();
+            
+            // 5. 更新分类提示
+            updateCategoryHint();
+        }
+
+        function getVocabByCategory(categoryId) {
+            if (categoryId === 'all') {
+                return marketingVocab;
+            }
+            return marketingVocab.filter(v => v.category === categoryId);
+        }
+
+        function getTodaysWords(count) {
+            const categoryVocab = getVocabByCategory(userProgress.selectedCategory);
+            
+            // 筛选未学习过的词汇
+            const unlearned = categoryVocab.filter(v => !userProgress.learnedWords.includes(v.term));
+            
+            // 如果未学习的词汇足够
+            if (unlearned.length >= count) {
+                // 随机选择并标记为已学习
+                const selected = shuffleArray(unlearned).slice(0, count);
+                selected.forEach(word => {
+                    if (!userProgress.learnedWords.includes(word.term)) {
+                        userProgress.learnedWords.push(word.term);
+                    }
+                });
+                return selected;
+            } else {
+                // 如果未学习的词汇不足，混合一些已学习的词汇
+                const selectedUnlearned = unlearned;
+                const learned = categoryVocab.filter(v => userProgress.learnedWords.includes(v.term));
+                const selectedLearned = shuffleArray(learned).slice(0, count - unlearned.length);
+                
+                selectedUnlearned.forEach(word => {
+                    if (!userProgress.learnedWords.includes(word.term)) {
+                        userProgress.learnedWords.push(word.term);
+                    }
+                });
+                
+                return [...selectedUnlearned, ...selectedLearned];
+            }
+        }
+
+        function getReviewWords(count) {
+            // 简单的复习逻辑：优先复习最近学习的词汇
+            const learnedTerms = userProgress.learnedWords;
+            if (learnedTerms.length === 0) return [];
+            
+            // 取最后学习的词汇作为复习
+            return learnedTerms.slice(-Math.min(count * 2, learnedTerms.length))
+                .map(term => marketingVocab.find(v => v.term === term))
+                .filter(Boolean)
+                .slice(0, count);
+        }
+
+        function getTodaysScenario() {
+            // 基于日期选择场景，确保每天不同
+            const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+            return scenarioPhrases[dayOfYear % scenarioPhrases.length];
+        }
+
+        // ========== 5. 渲染函数 ==========
+        function renderVocabList(words) {
+            const container = document.getElementById('vocabList');
+            container.innerHTML = '';
+            
+            if (words.length === 0) {
+                container.innerHTML = `
+                    <div class="vocab-item">
+                        <div class="vocab-term">暂无词汇</div>
+                        <div class="vocab-meaning">当前分类下没有更多词汇可学习，请切换分类或明天再来！</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            words.forEach((word, index) => {
+                const vocabItem = document.createElement('div');
+                vocabItem.className = 'vocab-item';
+                vocabItem.innerHTML = `
+                    <div class="vocab-term">
+                        ${word.term}
+                        <button class="pronunciation-btn" data-term="${word.term}">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                    <div class="vocab-meta">
+                        <span class="vocab-category">${categories[word.category].name}</span>
+                        <span class="vocab-difficulty">难度: ${getDifficultyText(word.difficulty)}</span>
+                    </div>
+                    <div class="vocab-meaning">${word.meaning}</div>
+                    <div class="vocab-example">${word.example}</div>
+                `;
+                
+                // 添加点击事件显示/隐藏例句
+                vocabItem.addEventListener('click', function(e) {
+                    // 如果点击的是发音按钮，不触发例句显示
+                    if (e.target.closest('.pronunciation-btn')) return;
+                    
+                    const example = this.querySelector('.vocab-example');
+                    example.classList.toggle('hidden');
+                    
+                    // 更新进度
+                    if (!example.classList.contains('hidden')) {
+                        updateTodayProgress(index + 1, words.length);
+                    }
+                });
+                
+                // 添加发音按钮事件
+                const pronunciationBtn = vocabItem.querySelector('.pronunciation-btn');
+                pronunciationBtn.addEventListener('click', function(e) {
+                    e.stopPropagation(); // 防止触发父元素点击事件
+                    speakWord(word.term);
+                    this.classList.add('pronouncing');
+                    setTimeout(() => this.classList.remove('pronouncing'), 500);
+                });
+                
+                container.appendChild(vocabItem);
+            });
+            
+            // 更新词汇计数
+            document.getElementById('vocabCount').textContent = `${words.length}个词汇`;
+            document.getElementById('vocabTitle').textContent = `今日${categories[userProgress.selectedCategory].name}`;
+        }
+
+        function renderReviewList(words) {
+            const container = document.getElementById('reviewList');
+            container.innerHTML = '';
+            
+            if (words.length === 0) {
+                container.innerHTML = '<div class="review-item"><div class="review-term">暂无需要复习的词汇，继续学习新词吧！</div></div>';
+                document.getElementById('reviewCount').textContent = '0个待复习';
+                return;
+            }
+            
+            words.forEach(word => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                reviewItem.innerHTML = `
+                    <div class="review-term">
+                        <i class="fas fa-volume-up" style="cursor:pointer" data-term="${word.term}"></i>
+                        ${word.term}
+                    </div>
+                    <div class="review-count">${userProgress.learnedWords.indexOf(word.term) + 1}</div>
+                `;
+                
+                // 点击发音图标
+                const speakIcon = reviewItem.querySelector('.fa-volume-up');
+                speakIcon.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    speakWord(word.term);
+                    this.classList.add('pronouncing');
+                    setTimeout(() => this.classList.remove('pronouncing'), 500);
+                });
+                
+                // 点击显示详情
+                reviewItem.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('fa-volume-up')) return;
+                    
+                    alert(`${word.term}\n\n分类：${categories[word.category].name}\n\n释义：${word.meaning}\n\n例句：${word.example}`);
+                });
+                
+                container.appendChild(reviewItem);
+            });
+            
+            document.getElementById('reviewCount').textContent = `${words.length}个待复习`;
+        }
+
+        function renderScenario(scenario) {
+            document.getElementById('scenarioEnglish').textContent = scenario.english;
+            document.getElementById('scenarioChinese').textContent = scenario.chinese;
+        }
+
+        function updateStats() {
+            document.getElementById('totalWords').textContent = userProgress.learnedWords.length;
+            document.getElementById('streakDays').textContent = userProgress.streak;
+            document.getElementById('todayProgress').textContent = userProgress.todayCompleted ? '100%' : '0%';
+        }
+
+        function updateProgressBar() {
+            const progressBar = document.getElementById('vocabProgress');
+            progressBar.style.width = userProgress.todayCompleted ? '100%' : '0%';
+        }
+
+        function updateCategoryHint() {
+            const category = categories[userProgress.selectedCategory];
+            const vocabCount = getVocabByCategory(userProgress.selectedCategory).length;
+            document.getElementById('categoryHint').textContent = 
+                `当前显示：${category.name} | 共${vocabCount}个词汇`;
+        }
+
+        function updateTodayProgress(completed, total) {
+            const progress = Math.min(100, Math.round((completed / total) * 100));
+            document.getElementById('todayProgress').textContent = `${progress}%`;
+            
+            const progressBar = document.getElementById('vocabProgress');
+            progressBar.style.width = `${progress}%`;
+            
+            // 如果完成所有词汇，自动标记为完成
+            if (progress === 100) {
+                userProgress.todayCompleted = true;
+                saveProgress();
+                updateStats();
+            }
+        }
+
+        // ========== 6. 发音功能 ==========
+        function speakWord(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9; // 稍微放慢语速
+                utterance.pitch = 1;
+                
+                // 尝试使用更自然的语音（如果可用）
+                const voices = speechSynthesis.getVoices();
+                const englishVoice = voices.find(voice => 
+                    voice.lang.startsWith('en-') && 
+                    voice.name.includes('Female')
+                ) || voices.find(voice => voice.lang.startsWith('en-'));
+                
+                if (englishVoice) {
+                    utterance.voice = englishVoice;
+                }
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                // 如果浏览器不支持语音合成，显示提示
+                alert('您的浏览器不支持语音功能。建议使用Chrome或Edge浏览器获得最佳体验。');
+            }
+        }
+
+        // ========== 7. 事件处理函数 ==========
+        function markAsComplete() {
+            userProgress.todayCompleted = true;
+            userProgress.lastStudyDate = new Date().toISOString();
+            
+            // 如果不是今天第一次学习，增加连续天数
+            const lastDate = userProgress.lastStudyDate ? new Date(userProgress.lastStudyDate).toDateString() : null;
+            const today = new Date().toDateString();
+            
+            if (lastDate !== today) {
+                userProgress.streak++;
+            }
+            
+            saveProgress();
+            updateStats();
+            updateProgressBar();
+            
+            // 显示成功消息
+            alert('🎉 恭喜完成今日学习！\n\n已记录您的学习进度，连续学习天数：' + userProgress.streak);
+        }
+
+        function refreshContent() {
+            // 重新生成内容（但保持已学习的词汇状态）
+            generateDailyContent();
+            updateStats();
+            
+            // 添加刷新动画
+            const refreshBtn = document.getElementById('refreshBtn');
+            refreshBtn.innerHTML = '<i class="fas fa-check"></i> 已刷新';
+            refreshBtn.disabled = true;
+            
+            setTimeout(() => {
+                refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> 刷新';
+                refreshBtn.disabled = false;
+            }, 1000);
+        }
+
+        function initVocabCards() {
+            // 为所有词汇卡片添加初始化动画
+            const cards = document.querySelectorAll('.vocab-item');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.05}s`;
+                card.classList.add('fade-in');
+            });
+        }
+
+        // ========== 8. 工具函数 ==========
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function getDifficultyText(difficulty) {
+            const difficultyMap = {
+                'easy': '简单',
+                'medium': '中等', 
+                'hard': '困难'
+            };
+            return difficultyMap[difficulty] || difficulty;
+        }
+
+        // ========== 9. 页面加载完成后初始化 ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化语音合成API（某些浏览器需要用户交互）
+            if ('speechSynthesis' in window) {
+                speechSynthesis.getVoices(); // 触发语音列表加载
+            }
+            
+            initApp();
+        });
+        
+        // 添加到主屏幕提示
+        if ('standalone' in window.navigator || window.matchMedia('(display-mode: standalone)').matches) {
+            console.log('已添加到主屏幕');
+        } else if (window.matchMedia('(display-mode: browser)').matches && 
+                   /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+            // 移动设备浏览器中，显示添加提示
+            setTimeout(() => {
+                if (confirm('💡 添加到手机主屏幕可以更快访问此学习工具。是否查看添加方法？')) {
+                    alert('添加方法：\n1. 点击浏览器菜单（通常是三个点）\n2. 选择"添加到主屏幕"或"添加至主屏幕"\n3. 点击添加即可\n\n这样您就可以像使用APP一样随时学习了！');
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
